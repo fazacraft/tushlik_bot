@@ -1,46 +1,96 @@
-HELP = (
-    "🍽 <b>LunchBot — qo'llanma</b>\n\n"
-    "Men ofis tushligini kuzatib boraman: kim nima yedi, kim qancha qarzdor, "
-    "kim to'laydi.\n\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "🧩 <b>Qanday ishlaydi?</b>\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "<b>1.</b> Botni guruhga qo'shasiz — ishxona (workspace) avtomatik yaratiladi.\n"
-    "<b>2.</b> Hamma /join bosadi yoki kimdir /add bilan qo'shadi.\n"
-    "    Birinchi qo'shilgan — 👑 <b>Ma'suliyat egasi</b>.\n"
-    "<b>3.</b> Ma'suliyat egasi /restaurants orqali restoran va menyu qo'shadi.\n"
-    "<b>4.</b> Ovqat vaqti keldi — /newlunch:\n"
-    "    • restoranni tanlaydi\n"
-    "    • bugun qatnashchilar ✅\n"
-    "    • har bir qatnashchi uchun taom(lar)ni belgilaydi\n"
-    "    • xizmat haqi (foiz / aniq summa / yo'q)\n"
-    "<b>5.</b> Bot hisob chiqaradi — jami, har kimning ulushi.\n"
-    "<b>6.</b> <b>Kim to'laydi?</b> — qatnashchilardan kim birinchi tugmani "
-    "bossa, u to'laydi. Kartasi yo'q bo'lsa, bot bir marta so'raydi va "
-    "profilga saqlaydi.\n"
-    "<b>7.</b> Qolganlar to'lovchining Click/Payme raqamiga o'z ulushini o'tkazadi.\n\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "🔹 <b>Hamma uchun</b>\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "/join — o'zingizni ro'yxatga qo'shing\n"
-    "/add — boshqani qo'shing (reply yoki @username)\n"
-    "/kimtolaydi — to'lov tugmasini qayta ko'rsatish\n"
-    "/profile — Click / Payme raqamingiz\n"
-    "/members — a'zolar ro'yxati\n"
-    "/stats — statistika va reyting (bugun / hafta / oy)\n"
-    "/queue — to'lov tarixi\n"
-    "/menuchunmasboshbolish — Ma'suliyat egasi likni boshqaga o'tkazish\n"
-    "/cancel — joriy oqimni to'xtatish\n\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "👑 <b>Ma'suliyat egasi uchun</b>\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "/newlunch — yangi tushlik sessiyasi\n"
-    "/restaurants — restoran va menyu boshqaruvi\n\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "💡 <b>Maslahatlar</b>\n"
-    "━━━━━━━━━━━━━━━━━━━━\n"
-    "• Narxni istalgan formatda yozing: <code>12000</code>, <code>12 000</code>, "
-    "<code>12,000</code>, <code>12.000 so'm</code> — hammasi ishlaydi.\n"
-    "• Xato bosdingizmi? Istalgan vaqtda /cancel — oqim to'xtaydi.\n"
-    "• Profilga Click/Payme qo'shsangiz, to'lov paytida qayta so'ralmaydi."
-)
+from pypandoc import convert_text
+
+content = """# 🍽 LunchBot
+
+**LunchBot** — bu ofis tushligini avtomatlashtiruvchi Telegram bot.  
+Kim nima yedi, kim qancha qarzdor va kim to‘laydi — hammasi avtomatik hisoblanadi.
+
+---
+
+## 🚀 Asosiy imkoniyatlar
+
+- 👥 Ishtirokchilarni boshqarish
+- 🍔 Restoran va menyu qo‘shish
+- 🧾 Avtomatik hisob-kitob
+- 💳 Click / Payme orqali to‘lov koordinatsiyasi
+- 📊 Statistika va reyting
+- 🔁 To‘lov navbati (queue)
+
+---
+
+## ⚙️ Qanday ishlaydi?
+
+1. **Botni guruhga qo‘shing**  
+   → Workspace avtomatik yaratiladi
+
+2. **Ishtirokchilar qo‘shiladi**
+   - `/join` — o‘zingiz qo‘shilasiz  
+   - `/add` — boshqani qo‘shasiz  
+   - Birinchi qo‘shilgan user → 👑 *Ma’suliyat egasi*
+
+3. **Restoran va menyu sozlanadi**
+   - `/restaurants` orqali
+
+4. **Tushlik boshlanadi**
+   - `/newlunch`
+   - Restoran tanlanadi
+   - Qatnashchilar belgilanadi
+   - Har bir user uchun taomlar tanlanadi
+   - Xizmat haqi qo‘shiladi (foiz / summa / yo‘q)
+
+5. **Bot hisob-kitob qiladi**
+   - Jami summa
+   - Har bir user ulushi
+
+6. **Kim to‘laydi?**
+   - Tugmani birinchi bosgan user → 💳 to‘lovchi
+   - Agar karta yo‘q bo‘lsa → bir marta so‘raladi va saqlanadi
+
+7. **Qolganlar to‘laydi**
+   - Click / Payme orqali to‘lovchiga o‘tkazadi
+
+---
+
+## 👥 Foydalanuvchi komandalar
+
+| Command | Tavsif |
+|--------|--------|
+| `/join` | O‘zingizni qo‘shish |
+| `/add` | Boshqa user qo‘shish |
+| `/kimtolaydi` | To‘lov tugmasini qayta chiqarish |
+| `/profile` | Click / Payme raqamingiz |
+| `/members` | A’zolar ro‘yxati |
+| `/stats` | Statistika (kun / hafta / oy) |
+| `/queue` | To‘lov tarixi |
+| `/menuchunmasboshbolish` | Ownership berish |
+| `/cancel` | Joriy flow’ni bekor qilish |
+
+---
+
+## 👑 Ma’suliyat egasi uchun
+
+| Command | Tavsif |
+|--------|--------|
+| `/newlunch` | Yangi tushlik sessiyasi |
+| `/restaurants` | Restoran va menyu boshqaruvi |
+
+---
+
+## 💡 Maslahatlar
+
+- 💰 Narxni istalgan formatda yozishingiz mumkin:  
+  `12000`, `12 000`, `12,000`, `12.000 so‘m`
+- ❌ Xato qildingizmi? → `/cancel`
+- 💳 Profilga Click/Payme qo‘shsangiz — qayta so‘ralmaydi
+
+---
+
+## 🧠 Idea
+
+LunchBot — bu oddiy “kim to‘laydi?” muammosini  
+**fair, avtomatik va stresssiz** hal qilish uchun yaratilgan.
+"""
+
+convert_text(content, 'md', format='md', outputfile='/mnt/data/README.md', extra_args=['--standalone'])
+
+"/mnt/data/README.md"
