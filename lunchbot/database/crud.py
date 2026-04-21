@@ -144,18 +144,34 @@ async def add_member(
     return member
 
 
+async def get_current_leader(
+    session: AsyncSession, workspace_id: int
+) -> WorkspaceMember | None:
+    res = await session.execute(
+        select(WorkspaceMember)
+        .where(
+            and_(
+                WorkspaceMember.workspace_id == workspace_id,
+                WorkspaceMember.role == "leader",
+            )
+        )
+        .options(selectinload(WorkspaceMember.user))
+    )
+    return res.scalars().first()
+
+
 async def transfer_leadership(
     session: AsyncSession,
     workspace_id: int,
-    from_user_id: int,
     to_user_id: int,
 ) -> None:
+    """Demote all current leaders in the workspace, promote target."""
     await session.execute(
         update(WorkspaceMember)
         .where(
             and_(
                 WorkspaceMember.workspace_id == workspace_id,
-                WorkspaceMember.user_id == from_user_id,
+                WorkspaceMember.role == "leader",
             )
         )
         .values(role="member")

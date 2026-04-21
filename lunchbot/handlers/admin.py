@@ -89,16 +89,12 @@ async def cmd_transfer_leadership(
     db: AsyncSession,
     workspace: Workspace | None,
     user,
-    membership: WorkspaceMember | None,
 ) -> None:
     if message.chat.type not in {"group", "supergroup"}:
         await message.answer(msg.JOIN_ONLY_IN_GROUP)
         return
     if not workspace or not user:
         await message.answer(msg.NO_WORKSPACE)
-        return
-    if not membership or membership.role != "leader":
-        await message.answer(msg.NOT_LEADER)
         return
 
     tg_user = _target_from_message(message)
@@ -123,23 +119,29 @@ async def cmd_transfer_leadership(
             full_name=tg_user.full_name,
         )
 
-    if target_db_user.id == user.id:
-        await message.answer(msg.TRANSFER_SELF)
-        return
-
     target_membership = await crud.get_membership(db, workspace.id, target_db_user.id)
     target_name = target_db_user.full_name or target_db_user.username or "Xodim"
     if not target_membership:
         await message.answer(msg.TRANSFER_TARGET_NOT_MEMBER.format(name=target_name))
         return
+    if target_membership.role == "leader":
+        await message.answer(msg.TRANSFER_ALREADY_LEADER.format(name=target_name))
+        return
 
-    await crud.transfer_leadership(
-        db, workspace.id, from_user_id=user.id, to_user_id=target_db_user.id
-    )
-    from_name = user.full_name or user.username or "Xodim"
-    await message.answer(
-        msg.TRANSFER_SUCCESS.format(from_name=from_name, to_name=target_name)
-    )
+    current_leader = await crud.get_current_leader(db, workspace.id)
+    from_name = None
+    if current_leader and current_leader.user:
+        u = current_leader.user
+        from_name = u.full_name or u.username or "—"
+
+    await crud.transfer_leadership(db, workspace.id, to_user_id=target_db_user.id)
+
+    if from_name:
+        await message.answer(
+            msg.TRANSFER_SUCCESS.format(from_name=from_name, to_name=target_name)
+        )
+    else:
+        await message.answer(msg.TRANSFER_SUCCESS_NO_PREV.format(to_name=target_name))
 
 
 @router.message(Command("members"))
@@ -147,13 +149,9 @@ async def cmd_members(
     message: Message,
     db: AsyncSession,
     workspace: Workspace | None,
-    membership: WorkspaceMember | None,
 ) -> None:
     if not workspace:
         await message.answer(msg.NO_WORKSPACE)
-        return
-    if not membership or membership.role != "leader":
-        await message.answer(msg.NOT_LEADER)
         return
 
     members = await crud.list_members_with_users(db, workspace.id)

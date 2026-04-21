@@ -28,7 +28,7 @@ GROUP_COMMANDS = [
     BotCommand(command="newlunch", description="Yangi tushlik sessiyasi (leader)"),
     BotCommand(command="kimtolaydi", description="Kim to'laydi — to'lov tugmasini ko'rsatish"),
     BotCommand(command="restaurants", description="Restoran va menyu (leader)"),
-    BotCommand(command="members", description="A'zolar ro'yxati (leader)"),
+    BotCommand(command="members", description="A'zolar ro'yxati"),
     BotCommand(command="stats", description="Statistika va reyting"),
     BotCommand(command="queue", description="To'lov navbati"),
     BotCommand(command="profile", description="Click / Payme raqamingiz"),
